@@ -1,0 +1,46 @@
+{
+  "info": {
+    "name": "Portfolio Daniel · Sanity",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "item": [
+    {
+      "name": "Semua proyek",
+      "request": {
+        "method": "GET",
+        "url": "https://mje4xcs4.api.sanity.io/v2026-09-08/data/query/production?query=*%5B_type%3D%3D%22project%22%5D%20%7C%20order(sortOrder%20asc)%7Btitle%2Cfeatured%7D"
+      }
+    },
+    {
+      "name": "Proyek di homepage",
+      "request": {
+        "method": "GET",
+        "url": "https://mje4xcs4.api.sanity.io/v2026-09-08/data/query/production?query=*%5B_type%3D%3D%22project%22%20%26%26%20featured%3D%3Dtrue%20%26%26%20archived!%3Dtrue%5D%20%7C%20order(sortOrder%20asc%2Ctitle%20asc)%7Btitle%2ConeLiner%2Ctech%2C%22cover%22%3Aimages%5B0%5D.asset-%3Eurl%7D"
+      }
+    },
+    {
+      "name": "CV di Sanity",
+      "request": {
+        "method": "GET",
+        "url": "https://mje4xcs4.api.sanity.io/v2026-09-08/data/query/production?query=*%5B_id%3D%3D%22resume%22%20%26%26%20_type%3D%3D%22resume%22%5D%5B0%5D.pdf.asset-%3E%7Burl%2CmimeType%7D"
+      }
+    },
+    {
+      "name": "Pengalaman kerja",
+      "request": {
+        "method": "GET",
+        "url": "https://mje4xcs4.api.sanity.io/v2026-09-08/data/query/production?query=*%5B_id%3D%3D%22experience%22%20%26%26%20_type%3D%3D%22experience%22%5D%5B0%5D.jobs%5B%5D"
+      }
+    },
+    {
+      "name": "Unduh CV via Next.js (lokal)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/resume"
+      }
+    }
+  ]
+}
